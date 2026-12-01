@@ -1,0 +1,413 @@
+:root {
+  --bg-dark: #062126;
+  --bg-teal: #0b3c43;
+  --accent-mint: #5ce1b8;
+  --card-bg: rgba(8, 36, 42, 0.72);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f4f7f6;
+  --text-muted: #a3c2c7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top center, #11535c 0%, var(--bg-teal) 40%, var(--bg-dark) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Luces navideñas superiores */
+.lights-garland {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bulb {
+  width: 10px;
+  height: 14px;
+  border-radius: 50%;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  0% { opacity: 0.4; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Navbar */
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-links a, .btn-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover, .btn-link:hover {
+  color: #fff;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #062126;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin: 30px 0 40px;
+}
+
+.hero-text {
+  max-width: 580px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.4rem;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--accent-mint);
+  font-style: italic;
+}
+
+.description {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.hero-card {
+  text-align: center;
+}
+
+.image-frame {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.image-frame img {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.caption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* Tarjetas Glassmorphism */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px 30px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(12px);
+}
+
+.countdown-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.countdown-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mini-avatar {
+  font-size: 2rem;
+  background: rgba(255,255,255,0.1);
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.countdown-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.countdown-info p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-unit {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 64px;
+}
+
+.time-unit span {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.time-unit small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.colon {
+  font-weight: bold;
+  color: var(--accent-mint);
+}
+
+/* Progreso */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+.progress-header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.progress-bar-bg {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-mint);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+/* Cuadrícula 25 días */
+.grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 40px 0 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grid-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+}
+
+.grid-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 16px;
+}
+
+.day-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.day-card.unlocked {
+  border-color: var(--accent-mint);
+  box-shadow: 0 0 20px rgba(92, 225, 184, 0.15);
+}
+
+.day-card.unlocked:hover {
+  transform: translateY(-4px);
+}
+
+.day-card.opened {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.day-card.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.day-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.day-status {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-overlay.active {
+  display: grid;
+}
+
+.modal-content {
+  background: #0d3b42;
+  border: 1px solid var(--accent-mint);
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  padding: 32px;
+  position: relative;
+  text-align: center;
+}
+
+.close-modal {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.modal-tag {
+  background: var(--accent-mint);
+  color: #062126;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.modal-content h2 {
+  font-family: 'Playfair Display', serif;
+  margin: 16px 0 12px;
+  font-size: 1.8rem;
+}
+
+.modal-content p {
+  color: #d7e8eb;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .hero { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 2.4rem; }
+  .nav-links { display: none; }
+}

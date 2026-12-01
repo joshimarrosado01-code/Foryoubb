@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adviento · Mi Dulzura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Guirnalda de luces navideñas -->
+  <div class="lights-garland" id="lights"></div>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <div class="logo">Adviento · <span id="nombre-pareja">Michella</span></div>
+    <nav class="nav-links">
+      <a href="#casillas">Las 25 casillas</a>
+      <a href="#avance">Nuestro avance</a>
+      <button id="toggle-sound" class="btn-link">Sonido: Activo</button>
+    </nav>
+    <button id="btn-hoy" class="btn-primary">Sorpresa de hoy</button>
+  </header>
+
+  <main class="container">
+    <!-- Sección Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="subtitle">De <span id="de-nombre">Piero</span> para <span id="para-nombre">Michella</span> · Diciembre 2026</p>
+        <h1>Calendario de Adviento<br>para mi <span>Dulzura</span></h1>
+        <p class="description">
+          Veinticinco pequeños rincones de diciembre hechos pensando en ti: cartas, nuestra música, vales secretos, recuerdos y algunos juegos para acompañarte hasta Navidad.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="image-frame">
+          <!-- Reemplaza esta ruta por tu imagen en la carpeta img/ -->
+          <img src="https://placehold.co/320x320/1a4b4c/ffffff?text=Tu+Ilustracion" alt="Nosotros" />
+        </div>
+        <p class="caption">Una sorpresa nueva cada mañana de diciembre</p>
+      </div>
+    </section>
+
+    <!-- Temporizador -->
+    <section class="glass-card countdown-box">
+      <div class="countdown-info">
+        <div class="mini-avatar">🎄</div>
+        <div>
+          <h3 id="countdown-title">Falta poquito para abrir el siguiente día</h3>
+          <p>La siguiente casilla se desbloquea automáticamente a la medianoche.</p>
+        </div>
+      </div>
+      <div class="timer">
+        <div class="time-unit"><span id="days">00</span><small>Días</small></div>
+        <span class="colon">:</span>
+        <div class="time-unit"><span id="hours">00</span><small>Horas</small></div>
+        <span class="colon">:</span>
+        <div class="time-unit"><span id="minutes">00</span><small>Min</small></div>
+        <span class="colon">:</span>
+        <div class="time-unit"><span id="seconds">00</span><small>Seg</small></div>
+      </div>
+    </section>
+
+    <!-- Barra de progreso -->
+    <section id="avance" class="glass-card progress-box">
+      <div class="progress-header">
+        <div>
+          <h3>Nuestro recorrido de diciembre</h3>
+          <p id="fecha-actual-texto">Cargando fecha...</p>
+        </div>
+        <span class="progress-count"><strong id="opened-count">0</strong> de 25 sorpresas abiertas</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="legend">
+        <span>🔒 Bloqueada (próximamente)</span>
+        <span>🟢 Disponible para abrir</span>
+        <span>⚪ Ya abierta (vuelve cuando quieras)</span>
+      </div>
+    </section>
+
+    <!-- Cuadrícula de 25 días -->
+    <section id="casillas" class="grid-section">
+      <div class="grid-header">
+        <h2>25 días contigo</h2>
+        <p>Toca cualquier casilla desbloqueada para descubrir su sorpresa. Una vez abierta, queda guardada para siempre.</p>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal para mostrar la sorpresa del día -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-content">
+      <button class="close-modal" id="close-modal">&times;</button>
+      <span class="modal-tag" id="modal-day">Día 1</span>
+      <h2 id="modal-title">Título de la sorpresa</h2>
+      <p id="modal-body">Contenido de la carta o regalo...</p>
+      <div id="modal-extra"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
